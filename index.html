@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Estilo Gravatas - Moda social masculina, ternos, camisas sociais, gravatas e acessórios.">
+
+    <title>Estilo Gravatas | Moda Social Masculina</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+        <nav class="navbar">
+        
+            <a href="#inicio" class="logo">
+    <img src="imagens/logo.png" alt="Estilo Gravatas - Moda Masculina">
+</a>
+
+            <ul class="menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#colecao">Coleção</a></li>
+                <li><a href="#sobre">Sobre nós</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+            <button class="carrinho" onclick="abrirCarrinho()">
+                🛒 Carrinho (<span id="contador">0</span>)
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main>
+
+        <!-- INÍCIO -->
+
+        <section class="inicio" id="inicio">
+
+            <div class="conteudo">
+
+                <span class="etiqueta">
+                    ELEGÂNCIA EM CADA DETALHE
+                </span>
+
+                <h1>
+                    Vista sua melhor
+                    <span>versão.</span>
+                </h1>
+
+                <p>
+                    Descubra uma coleção exclusiva de moda social masculina.
+                    Ternos, camisas, gravatas e acessórios para quem valoriza
+                    estilo, confiança e sofisticação.
+                </p>
+
+                <div class="botoes">
+
+                    <a href="#colecao" class="botao principal">
+                        Explorar coleção
+                    </a>
+
+                    <a href="#sobre" class="botao secundario">
+                        Conheça nossa marca
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        
+<!-- CATEGORIAS DA LOJA -->
+
+<section class="categorias" id="categorias">
+
+    <div class="titulo-categorias">
+        <span>EXPLORE NOSSA COLEÇÃO</span>
+        <h2>Escolha seu estilo</h2>
+        <p>Encontre os detalhes que fazem a diferença.</p>
+    </div>
+
+    <div class="grade-categorias">
+
+        <button class="categoria-card filtro" data-categoria="gravatas">
+            <img src="imagens/gravata-preta.jpeg" alt="Gravatas">
+            <div class="categoria-overlay">
+                <h3>Gravatas</h3>
+                <span>EXPLORE →</span>
+            </div>
+        </button>
+
+        <button class="categoria-card filtro" data-categoria="camisas">
+            <img src="imagens/camisa-branca.jpeg" alt="Camisas">
+            <div class="categoria-overlay">
+                <h3>Camisas</h3>
+                <span>EXPLORE →</span>
+            </div>
+        </button>
+
+        <button class="categoria-card filtro" data-categoria="ternos">
+            <img src="imagens/terno-preto.jpeg" alt="Ternos">
+            <div class="categoria-overlay">
+                <h3>Ternos</h3>
+                <span>EXPLORE →</span>
+            </div>
+        </button>
+
+        <button class="categoria-card filtro" data-categoria="acessorios">
+            <img src="imagens/lenco.jpeg" alt="Acessórios">
+            <div class="categoria-overlay">
+                <h3>Acessórios</h3>
+                <span>EXPLORE →</span>
+            </div>
+        </button>
+
+    </div>
+
+</section>
+
+    
+<!-- MAIS VENDIDOS -->
+
+<section class="mais-vendidos" id="mais-vendidos">
+
+    <div class="titulo-vendidos">
+        <span>NOSSOS DESTAQUES</span>
+        <h2>Mais vendidos</h2>
+        <p>Peças selecionadas para elevar seu estilo.</p>
+    </div>
+
+    <div class="grade-vendidos">
+
+        <article class="vendido-card">
+            <span class="selo-vendido">MAIS VENDIDO</span>
+            <img src="imagens/gravata-preta.jpeg" alt="Gravata Clássica Preta">
+
+            <div class="vendido-info">
+                <h3>Gravata Clássica Preta</h3>
+                <p>R$ 59,90</p>
+                <button onclick="abrirDetalhes(1)">
+                    Ver produto
+                </button>
+            </div>
+        </article>
+
+        <article class="vendido-card">
+            <span class="selo-vendido">DESTAQUE</span>
+            <img src="imagens/gravata-azul.jpeg" alt="Gravata Slim Azul">
+
+            <div class="vendido-info">
+                <h3>Gravata Slim Azul</h3>
+                <p>R$ 49,90</p>
+                <button onclick="abrirDetalhes(2)">
+                    Ver produto
+                </button>
+            </div>
+        </article>
+
+        <article class="vendido-card">
+            <span class="selo-vendido">ELEGÂNCIA</span>
+            <img src="imagens/terno-preto.jpeg" alt="Terno Clássico Preto">
+
+            <div class="vendido-info">
+                <h3>Terno Clássico Preto</h3>
+                <p>R$ 599,90</p>
+                <button onclick="abrirDetalhes(5)">
+                    Ver produto
+                </button>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+
+        <!-- COLEÇÃO -->
+
+        <section class="colecao" id="colecao">
+
+            <div class="titulo-secao">
+
+                <span class="etiqueta">
+                    NOSSA SELEÇÃO
+                </span>
+
+                <h2>
+                    Elegância em cada escolha.
+                </h2>
+
+                <p>
+                    Encontre peças que combinam com sua personalidade.
+                </p>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <div class="filtros">
+
+                <button class="filtro ativo" data-categoria="todos">
+                    Todos
+                </button>
+
+                <button class="filtro" data-categoria="gravatas">
+                    Gravatas
+                </button>
+
+                <button class="filtro" data-categoria="camisas">
+                    Camisas sociais
+                </button>
+
+                <button class="filtro" data-categoria="ternos">
+                    Ternos
+                </button>
+
+                <button class="filtro" data-categoria="acessorios">
+                    Acessórios
+                </button>
+
+            </div>
+
+
+            <!-- PRODUTOS -->
+
+            <div class="produtos" id="produtos">
+
+                <!-- Produtos serão adicionados pelo JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE NÓS -->
+
+        <section class="sobre" id="sobre">
+
+            <div class="sobre-conteudo">
+
+                <span class="etiqueta">
+                    QUEM SOMOS
+                </span>
+
+                <h2>
+                    Mais que vestir.
+                    <span>É representar.</span>
+                </h2>
+
+                <p>
+                    A Estilo Gravatas nasceu com a proposta de valorizar
+                    a elegância masculina através de peças selecionadas,
+                    qualidade e personalidade.
+
+                    Acreditamos que cada detalhe faz diferença e que
+                    vestir-se bem é uma forma de expressar quem você é.
+                </p>
+
+            </div>
+
+        </section>
+         
+
+<!-- EXPERIÊNCIA ESTILO GRAVATAS -->
+
+<section class="experiencia" id="experiencia">
+
+    <div class="experiencia-titulo">
+        <span>O PADRÃO ESTILO GRAVATAS</span>
+        <h2>Elegância em cada detalhe.</h2>
+        <p>Mais do que vestir bem, é transmitir personalidade.</p>
+    </div>
+
+    <div class="experiencia-cards">
+
+        <article class="experiencia-card">
+            <span class="experiencia-icone">✦</span>
+            <h3>Estilo e sofisticação</h3>
+            <p>Peças selecionadas para valorizar sua presença em qualquer ocasião.</p>
+        </article>
+
+        <article class="experiencia-card">
+            <span class="experiencia-icone">◇</span>
+            <h3>Atendimento especial</h3>
+            <p>Conte com nosso atendimento para encontrar o produto ideal.</p>
+        </article>
+
+        <article class="experiencia-card">
+            <span class="experiencia-icone">♔</span>
+            <h3>Detalhes que marcam</h3>
+            <p>Uma combinação de elegância, personalidade e bom gosto.</p>
+        </article>
+
+    </div>
+
+</section>
+
+
+        <!-- CONTATO -->
+
+        <section class="contato" id="contato">
+
+            <span class="etiqueta">
+                FALE CONOSCO
+            </span>
+
+            <h2>
+                Seu próximo estilo começa aqui.
+            </h2>
+
+            <p>
+                Ficou interessado em algum produto?
+                Entre em contato com nossa equipe.
+            </p>
+
+            <a href="#" class="botao principal" id="contato-whatsapp">
+                Fale pelo WhatsApp
+            </a>
+
+        </section>
+
+    </main>
+
+     
+<!-- MODAL DE DETALHES DO PRODUTO -->
+<div class="modal-produto" id="modal-produto">
+    <div class="modal-conteudo">
+
+        <button class="fechar-modal" onclick="fecharDetalhes()">×</button>
+
+        <img id="modal-imagem" src="" alt="Produto">
+
+        <div class="modal-info">
+            <span class="etiqueta">DETALHES DO PRODUTO</span>
+
+            <h2 id="modal-nome"></h2>
+
+            <p id="modal-descricao"></p>
+
+            <strong id="modal-preco"></strong>
+
+           <div id="seletor-tamanho-container">
+
+    <label>Escolha seu tamanho</label>
+
+    <div class="opcoes-tamanho">
+
+        <button type="button" class="opcao-tamanho" data-tamanho="P">P</button>
+        <button type="button" class="opcao-tamanho" data-tamanho="M">M</button>
+        <button type="button" class="opcao-tamanho" data-tamanho="G">G</button>
+        <button type="button" class="opcao-tamanho" data-tamanho="GG">GG</button>
+
+    </div>
+
+    <select id="modal-tamanho" hidden>
+        <option value="">Escolha seu tamanho</option>
+        <option value="P">P</option>
+        <option value="M">M</option>
+        <option value="G">G</option>
+        <option value="GG">GG</option>
+    </select>
+
+</div>
+
+            <label for="modal-quantidade">Quantidade</label>
+            <input type="number" id="modal-quantidade" min="1" value="1">
+
+            <button id="modal-adicionar" class="botao principal">
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+    </div>
+</div>
+
+    <!-- CARRINHO -->
+
+    <div class="carrinho-painel" id="painel-carrinho">
+
+        <div class="carrinho-topo">
+
+            <h2>Seu carrinho</h2>
+
+            <button onclick="fecharCarrinho()" class="fechar-carrinho">
+                ✕
+            </button>
+
+        </div>
+
+        <div id="itens-carrinho">
+            <p>Seu carrinho está vazio.</p>
+        </div>
+
+        <div class="carrinho-rodape">
+
+            <h3>
+                Total: R$ <span id="total-carrinho">0,00</span>
+            </h3>
+
+            <button class="botao principal" onclick="finalizarCompra()">
+                Finalizar pelo WhatsApp
+            </button>
+
+        </div>
+
+    </div>
+
+
+   
+<!-- RODAPÉ -->
+
+<footer class="rodape">
+
+    <div class="rodape-conteudo">
+
+        <div class="rodape-marca">
+
+            <a href="#inicio" class="logo">
+                ESTILO <span>GRAVATAS.</span>
+            </a>
+
+            <p>
+                Elegância que define seu estilo.
+                Sofisticação em cada detalhe.
+            </p>
+
+        </div>
+
+        <div class="rodape-links">
+
+            <h3>NAVEGAÇÃO</h3>
+
+            <a href="#inicio">Início</a>
+            <a href="#categorias">Categorias</a>
+            <a href="#colecao">Nossa coleção</a>
+            <a href="#sobre">Sobre nós</a>
+
+        </div>
+
+        <div class="rodape-contato">
+
+            <h3>ATENDIMENTO</h3>
+
+            <a href="#contato">Entre em contato</a>
+            <a href="#contato-whatsapp">WhatsApp</a>
+
+            <p>Estamos prontos para atender você.</p>
+
+        </div>
+
+    </div>
+
+    <div class="rodape-inferior">
+
+        <p>
+            © 2026 Estilo Gravatas. Todos os direitos reservados.
+        </p>
+
+        <span>ESTILO E SOFISTICAÇÃO.</span>
+
+    </div>
+
+</footer>
+
+
+    
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
