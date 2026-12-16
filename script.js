@@ -320,15 +320,125 @@ document.addEventListener("keydown", event => {
 // CARRINHO DE COMPRAS
 // =========================================
 
-let carrinho = [];
+ // =========================================
+// SALVAR E RECUPERAR CARRINHO
+// =========================================
 
+const CHAVE_CARRINHO = "estiloGravatas_carrinho";
+
+function carregarCarrinho() {
+    try {
+        const dados = JSON.parse(
+            localStorage.getItem(CHAVE_CARRINHO)
+        );
+
+        if (!Array.isArray(dados)) return [];
+
+        return dados.reduce((lista, item) => {
+            const produto = produtos.find(
+                p => p.id === item.id
+            );
+
+            const quantidade = Number(item.quantidade);
+
+            if (!produto || !Number.isInteger(quantidade) || quantidade < 1) {
+                return lista;
+            }
+
+            const precisaTamanho =
+                produto.categoria === "camisas" ||
+                produto.categoria === "ternos";
+
+            const tamanho = precisaTamanho &&
+                ["P", "M", "G", "GG"].includes(item.tamanho)
+                ? item.tamanho
+                : "";
+
+            if (precisaTamanho && !tamanho) return lista;
+
+            const chave = `${produto.id}-${tamanho || "unico"}`;
+
+            lista.push({
+                ...produto,
+                chave,
+                tamanho,
+                quantidade
+            });
+
+            return lista;
+        }, []);
+
+    } catch (erro) {
+        console.error("Erro ao recuperar carrinho:", erro);
+        return [];
+    }
+}
+
+let carrinho = carregarCarrinho();
+
+
+// =========================================
+// NOTIFICAÇÃO DE PRODUTO ADICIONADO
+// =========================================
+
+function mostrarNotificacao(mensagem) {
+
+    let notificacao = document.getElementById("notificacao-loja");
+
+    if (!notificacao) {
+        notificacao = document.createElement("div");
+        notificacao.id = "notificacao-loja";
+        document.body.appendChild(notificacao);
+    }
+
+    notificacao.textContent = mensagem;
+    notificacao.classList.add("mostrar");
+
+    clearTimeout(notificacao.timer);
+
+    notificacao.timer = setTimeout(() => {
+        notificacao.classList.remove("mostrar");
+    }, 2500);
+}
+
+
+function salvarCarrinho() {
+    try {
+        localStorage.setItem(
+            CHAVE_CARRINHO,
+            JSON.stringify(carrinho)
+        );
+    } catch (erro) {
+        console.error("Erro ao salvar carrinho:", erro);
+    }
+}
+
+  
 function adicionarCarrinho(id, quantidade = 1, tamanho = "") {
 
     const produto = produtos.find(item => item.id === id);
 
     if (!produto) return;
 
-    // Cada tamanho será tratado como um item diferente.
+    quantidade = Number(quantidade);
+
+    if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 99) {
+        alert("Quantidade inválida. Escolha entre 1 e 99 unidades.");
+        return;
+    }
+
+    const precisaTamanho =
+        produto.categoria === "camisas" ||
+        produto.categoria === "ternos";
+
+    if (precisaTamanho && !["P", "M", "G", "GG"].includes(tamanho)) {
+        alert("Selecione um tamanho válido.");
+        return;
+    }
+
+    if (!precisaTamanho) {
+        tamanho = "";
+    }
 
     const chave = `${id}-${tamanho || "unico"}`;
 
@@ -338,24 +448,34 @@ function adicionarCarrinho(id, quantidade = 1, tamanho = "") {
 
     if (itemExistente) {
 
+        if (itemExistente.quantidade + quantidade > 99) {
+            alert("Limite de 99 unidades por produto.");
+            return;
+        }
+
         itemExistente.quantidade += quantidade;
 
-    } else {
+    } 
+    else {
 
         carrinho.push({
             ...produto,
-            chave: chave,
-            tamanho: tamanho,
-            quantidade: quantidade
+            chave,
+            tamanho,
+            quantidade
         });
 
     }
 
     atualizarCarrinho();
 
-    abrirCarrinho();
+    mostrarNotificacao("Produto adicionado ao carrinho!");
 
+    abrirCarrinho();
 }
+
+
+
 
 
 // =========================================
@@ -363,6 +483,8 @@ function adicionarCarrinho(id, quantidade = 1, tamanho = "") {
 // =========================================
 
 function atualizarCarrinho() {
+
+     salvarCarrinho();
 
     const contador = document.getElementById("contador");
     const areaItens = document.getElementById("itens-carrinho");
@@ -443,6 +565,7 @@ function atualizarCarrinho() {
 // ALTERAR QUANTIDADE
 // =========================================
 
+  
 function alterarQuantidade(chave, alteracao) {
 
     const item = carrinho.find(
@@ -451,18 +574,26 @@ function alterarQuantidade(chave, alteracao) {
 
     if (!item) return;
 
-    item.quantidade += alteracao;
+    const novaQuantidade = item.quantidade + alteracao;
 
-    if (item.quantidade <= 0) {
+    if (novaQuantidade > 99) {
+        alert("Limite de 99 unidades por produto.");
+        return;
+    }
+
+    if (novaQuantidade <= 0) {
 
         carrinho = carrinho.filter(
             produto => produto.chave !== chave
         );
 
+    } else {
+
+        item.quantidade = novaQuantidade;
+
     }
 
     atualizarCarrinho();
-
 }
 
 
@@ -514,8 +645,29 @@ function finalizarCompra() {
         alert("Seu carrinho está vazio!");
 
         return;
-
     }
+         for (const item of carrinho) {
+
+    const produtoAtual = produtos.find(
+        produto => produto.id === item.id
+    );
+
+    if (
+        !produtoAtual ||
+        !Number.isInteger(item.quantidade) ||
+        item.quantidade < 1 ||
+        item.quantidade > 99
+    ) {
+        alert("Encontramos um problema no carrinho. Confira seus produtos.");
+        return;
+    }
+
+    // Atualiza os dados com o catálogo atual.
+    item.nome = produtoAtual.nome;
+    item.preco = produtoAtual.preco;
+}
+
+    
 
     if (!/^\d{12,13}$/.test(WHATSAPP_NUMBER)) {
 
@@ -554,6 +706,7 @@ function finalizarCompra() {
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
 
     window.open(link, "_blank");
+
 
 }
 

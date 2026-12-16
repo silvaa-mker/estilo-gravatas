@@ -1566,3 +1566,147 @@ footer p {
     border-color: var(--dourado);
     color: #111;
 }
+
+/* =================================
+   PÁGINA DE POLÍTICAS
+================================= */
+
+.pagina-politicas {
+    min-height: 100vh;
+    background: #101010;
+    color: #f5f5f5;
+}
+
+.botao-voltar {
+    color: #d4af67;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    color: #ffffff;
+}
+
+.titulo-politicas {
+    text-align: center;
+    padding: 90px 20px 55px;
+}
+
+.titulo-politicas span {
+    color: #d4af67;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.titulo-politicas h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.titulo-politicas p {
+    color: #bdbdbd;
+    font-size: 15px;
+}
+
+.conteudo-politicas {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px 25px 80px;
+}
+
+.conteudo-politicas article {
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.conteudo-politicas article:hover {
+    border-color: #d4af67;
+    transform: translateY(-3px);
+}
+
+.conteudo-politicas h2 {
+    color: #d4af67;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.conteudo-politicas p {
+    color: #c5c5c5;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.pagina-politicas .rodape {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #333;
+}
+
+@media (max-width: 600px) {
+    .titulo-politicas {
+        padding: 65px 20px 35px;
+    }
+
+    .titulo-politicas h1 {
+        font-size: 32px;
+    }
+
+    .conteudo-politicas {
+        padding: 15px 18px 50px;
+    }
+
+    .conteudo-politicas article {
+        padding: 22px;
+    }
+}
+
+/* =========================================
+   NOTIFICAÇÃO DA LOJA
+========================================= */
+
+#notificacao-loja {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+
+    background: #171717;
+    color: #ffffff;
+
+    border: 1px solid #c6a15b;
+    border-left: 4px solid #c6a15b;
+
+    padding: 17px 24px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+
+    transition: all 0.3s ease;
+}
+
+#notificacao-loja.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    #notificacao-loja {
+        top: 15px;
+        right: 15px;
+        left: 15px;
+        text-align: center;
+    }
+}
